@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaDash - Premium Admin Dashboard</title>
+
+    <!-- Google Fonts: Top-tier typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="d-flex" id="wrapper">
+        <!-- Sidebar -->
+        <div class="glass-sidebar text-white" id="sidebar-wrapper">
+            <div
+                class="sidebar-heading text-center py-4 primary-text fs-4 fw-bold text-uppercase border-bottom border-secondary">
+                <i class="fas fa-bolt me-2"></i>NovaDash
+            </div>
+            <div class="list-group list-group-flush my-3">
+                <a href="#" id="link-dashboard"
+                    class="list-group-item list-group-item-action bg-transparent text-white active">
+                    <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                </a>
+                <a href="#" id="link-projects" class="list-group-item list-group-item-action bg-transparent text-white">
+                    <i class="fas fa-project-diagram me-2"></i>Projects
+                </a>
+                <a href="#" id="link-analytics"
+                    class="list-group-item list-group-item-action bg-transparent text-white">
+                    <i class="fas fa-chart-line me-2"></i>Analytics
+                </a>
+                <a href="#" id="link-team" class="list-group-item list-group-item-action bg-transparent text-white">
+                    <i class="fas fa-users me-2"></i>Team
+                </a>
+                <a href="#" id="link-messages" class="list-group-item list-group-item-action bg-transparent text-white">
+                    <i class="fas fa-comment-dots me-2"></i>Messages
+                </a>
+                <a href="#" id="link-settings" class="list-group-item list-group-item-action bg-transparent text-white">
+                    <i class="fas fa-cog me-2"></i>Settings
+                </a>
+                <a href="#" class="list-group-item list-group-item-action bg-transparent text-danger fw-bold mt-5">
+                    <i class="fas fa-power-off me-2"></i>Logout
+                </a>
+            </div>
+        </div>
+        <!-- /#sidebar-wrapper -->
+
+        <!-- Page Content -->
+        <div id="page-content-wrapper" class="d-flex flex-column">
+            <nav class="navbar navbar-expand-lg navbar-dark glass-header py-4 px-4">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-align-left primary-text fs-4 me-3" id="menu-toggle"></i>
+                    <h2 class="fs-2 m-0 text-white fw-semibold" id="page-title">Dashboard</h2>
+                </div>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <!-- Search Bar -->
+                    <form class="d-none d-md-flex ms-3" style="width: 300px;">
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border-0 text-white"><i
+                                    class="fas fa-search"></i></span>
+                            <input class="form-control bg-transparent border-0 text-white shadow-none ps-0"
+                                type="search" placeholder="Search..." aria-label="Search"
+                                style="border-bottom: 1px solid rgba(255,255,255,0.2) !important; border-radius: 0;">
+                        </div>
+                    </form>
+
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link text-white position-relative" href="#">
+                                <i class="fas fa-bell fs-5"></i>
+                                <span
+                                    class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle">
+                                    <span class="visually-hidden">New alerts</span>
+                                </span>
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown ms-3">
+                            <a class="nav-link dropdown-toggle text-white fw-bold" href="#" id="navbarDropdown"
+                                role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <img src="https://ui-avatars.com/api/?name=User+Admin&background=random" alt="user"
+                                    class="rounded-circle me-1" style="width: 30px;">
+                                John Doe
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end glass-dropdown" aria-labelledby="navbarDropdown">
+                                <li><a class="dropdown-item text-white" href="#"
+                                        onclick="showSection('settings')">Profile</a></li>
+                                <li><a class="dropdown-item text-white" href="#"
+                                        onclick="showSection('settings')">Settings</a></li>
+                                <li>
+                                    <hr class="dropdown-divider bg-secondary">
+                                </li>
+                                <li><a class="dropdown-item text-white" href="#">Logout</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="container-fluid px-4 py-3 flex-grow-1 position-relative">
+
+                <!-- Use a wrapper for all sections to easily manage them -->
+
+                <!-- SECTION: Dashboard (Default) -->
+                <div id="section-dashboard" class="content-section fade-in">
+                    <!-- KPI Section -->
+                    <div class="row g-3 my-2" id="kpi-section">
+                        <!-- Dynamic Content will be injected here -->
+                    </div>
+
+                    <!-- Charts Section -->
+                    <div class="row my-5">
+                        <div class="col-lg-7">
+                            <div class="card glass-card h-100 mb-3">
+                                <div class="card-header border-0 bg-transparent text-white">
+                                    <h5 class="fw-bold"><i class="fas fa-chart-area me-2"></i>Performance Overview</h5>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="mainChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="card glass-card h-100 mb-3">
+                                <div class="card-header border-0 bg-transparent text-white">
+                                    <h5 class="fw-bold"><i class="fas fa-chart-pie me-2"></i>Project Dist.</h5>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="pieChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity & Projects -->
+                    <div class="row my-5">
+                        <div class="col-lg-8">
+                            <div class="card glass-card mb-3">
+                                <div
+                                    class="card-header border-0 bg-transparent text-white d-flex justify-content-between align-items-center">
+                                    <h5 class="fw-bold"><i class="fas fa-tasks me-2"></i>Current Projects</h5>
+                                    <button class="btn btn-sm btn-outline-light" onclick="showSection('projects')">View
+                                        All</button>
+                                </div>
+                                <div class="card-body table-responsive">
+                                    <table class="table table-borderless text-white align-middle project-table">
+                                        <thead>
+                                            <tr class="text-secondary small text-uppercase">
+                                                <th>Project</th>
+                                                <th>Client</th>
+                                                <th>Status</th>
+                                                <th>Members</th>
+                                                <th>Due Date</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="project-table-body">
+                                            <!-- Dynamic rows -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4">
+                            <div class="card glass-card mb-3">
+                                <div class="card-header border-0 bg-transparent text-white">
+                                    <h5 class="fw-bold"><i class="fas fa-history me-2"></i>Recent Activity</h5>
+                                </div>
+                                <div class="card-body" id="activity-feed">
+                                    <!-- Dynamic Activity -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION: Projects -->
+                <div id="section-projects" class="content-section d-none fade-in">
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <button class="btn btn-primary"><i class="fas fa-plus me-2"></i>New Project</button>
+                        </div>
+                        <div class="col-md-6 text-end">
+                            <div class="btn-group">
+                                <button class="btn btn-outline-light active">All</button>
+                                <button class="btn btn-outline-light">Active</button>
+                                <button class="btn btn-outline-light">Completed</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card glass-card">
+                        <div class="card-body table-responsive">
+                            <table class="table table-borderless text-white align-middle project-table">
+                                <thead>
+                                    <tr class="text-secondary small text-uppercase">
+                                        <th>Project Name</th>
+                                        <th>Client</th>
+                                        <th>Status</th>
+                                        <th>Team</th>
+                                        <th>Progress</th>
+                                        <th>Due Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="all-projects-body">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION: Analytics -->
+                <div id="section-analytics" class="content-section d-none fade-in">
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <div class="glass-card p-4 text-center">
+                                <h6 class="text-secondary">Total Visits</h6>
+                                <h2 class="text-white fw-bold">1.2M</h2>
+                                <small class="text-success"><i class="fas fa-arrow-up"></i> 14% vs last week</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="glass-card p-4 text-center">
+                                <h6 class="text-secondary">Bounce Rate</h6>
+                                <h2 class="text-white fw-bold">42.5%</h2>
+                                <small class="text-danger"><i class="fas fa-arrow-down"></i> 2% vs last week</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="glass-card p-4 text-center">
+                                <h6 class="text-secondary">Avg. Session</h6>
+                                <h2 class="text-white fw-bold">04:32</h2>
+                                <small class="text-success"><i class="fas fa-arrow-up"></i> 12s vs last week</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card glass-card p-3 mb-4">
+                        <h5 class="text-white mb-3">Traffic Overview</h5>
+                        <canvas id="analyticsChart" height="100"></canvas>
+                    </div>
+                </div>
+
+                <!-- SECTION: Team -->
+                <div id="section-team" class="content-section d-none fade-in">
+                    <div class="row g-4" id="team-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- SECTION: Messages -->
+                <div id="section-messages" class="content-section d-none fade-in">
+                    <div class="row" style="height: 70vh;">
+                        <div class="col-md-4 h-100">
+                            <div class="card glass-card h-100">
+                                <div class="card-header border-0 bg-transparent">
+                                    <input type="text" class="form-control bg-transparent text-white border-secondary"
+                                        placeholder="Search contacts...">
+                                </div>
+                                <div class="card-body overflow-auto" id="message-contacts">
+                                    <!-- Contacts populated by JS -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-8 h-100">
+                            <div class="card glass-card h-100 d-flex flex-column">
+                                <div class="card-header border-bottom border-secondary bg-transparent py-3">
+                                    <h5 class="m-0 text-white"><img
+                                            src="https://ui-avatars.com/api/?name=User+1&background=random"
+                                            class="rounded-circle me-2" width="30"> Current Chat</h5>
+                                </div>
+                                <div class="card-body flex-grow-1 overflow-auto">
+                                    <div class="d-flex mb-3">
+                                        <div class="bg-secondary bg-opacity-25 p-3 rounded-3 text-white"
+                                            style="max-width: 75%;">Hi there! How is the project coming along?</div>
+                                    </div>
+                                    <div class="d-flex mb-3 justify-content-end">
+                                        <div class="bg-primary p-3 rounded-3 text-white" style="max-width: 75%;">Going
+                                            great! Just finishing up the analytics module.</div>
+                                    </div>
+                                </div>
+                                <div class="card-footer border-0 bg-transparent">
+                                    <div class="input-group">
+                                        <input type="text"
+                                            class="form-control bg-transparent text-white border-secondary"
+                                            placeholder="Type a message...">
+                                        <button class="btn btn-primary"><i class="fas fa-paper-plane"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION: Settings -->
+                <div id="section-settings" class="content-section d-none fade-in">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <div class="card glass-card p-4">
+                                <h4 class="text-white mb-4">Account Settings</h4>
+                                <form>
+                                    <div class="mb-3">
+                                        <label class="form-label text-secondary">Full Name</label>
+                                        <input type="text"
+                                            class="form-control bg-transparent text-white border-secondary"
+                                            value="John Doe">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label text-secondary">Email</label>
+                                        <input type="email"
+                                            class="form-control bg-transparent text-white border-secondary"
+                                            value="john@novadash.com">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label text-secondary">Bio</label>
+                                        <textarea class="form-control bg-transparent text-white border-secondary"
+                                            rows="3">Lead Developer at NovaDash.</textarea>
+                                    </div>
+                                    <hr class="border-secondary my-4">
+                                    <h5 class="text-white mb-3">Preferences</h5>
+                                    <div class="form-check form-switch mb-2">
+                                        <input class="form-check-input" type="checkbox" id="flexSwitchCheckChecked"
+                                            checked>
+                                        <label class="form-check-label text-white" for="flexSwitchCheckChecked">Email
+                                            Notifications</label>
+                                    </div>
+                                    <div class="form-check form-switch mb-2">
+                                        <input class="form-check-input" type="checkbox" id="flexSwitchCheckDefault">
+                                        <label class="form-check-label text-white" for="flexSwitchCheckDefault">Public
+                                            Profile</label>
+                                    </div>
+                                    <div class="mt-4">
+                                        <button type="button" class="btn btn-primary me-2">Save Changes</button>
+                                        <button type="button" class="btn btn-outline-light">Cancel</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer -->
+            <footer class="text-center text-secondary py-4 border-top border-secondary mt-auto"
+                style="border-color: rgba(255,255,255,0.1) !important;">
+                <small class="text-white-50">&copy; 2024 NovaDash v1.0. All rights reserved.</small>
+            </footer>
+        </div>
+        <!-- /#page-content-wrapper -->
+
+        <!-- Bootstrap Bundle JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Chart.js -->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <!-- Custom Script -->
+        <script src="js/script.js"></script>
+</body>
+
+</html>
